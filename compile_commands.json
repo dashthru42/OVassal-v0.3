@@ -25,10 +25,10 @@
       "-std=c++23",
       "-o",
       "main",
-      "A_BOARDS.cpp"
+      "attacks.cpp"
     ],
     "directory": "/home/dash/ChessEn/board-rep",
-    "file": "/home/dash/ChessEn/board-rep/A_BOARDS.cpp",
+    "file": "/home/dash/ChessEn/board-rep/attacks.cpp",
     "output": "/home/dash/ChessEn/board-rep/main"
   },
   {
@@ -41,10 +41,10 @@
       "-std=c++23",
       "-o",
       "main",
-      "funcs.cpp"
+      "utilities.cpp"
     ],
     "directory": "/home/dash/ChessEn/board-rep",
-    "file": "/home/dash/ChessEn/board-rep/funcs.cpp",
+    "file": "/home/dash/ChessEn/board-rep/utilities.cpp",
     "output": "/home/dash/ChessEn/board-rep/main"
   },
   {
@@ -57,10 +57,10 @@
       "-std=c++23",
       "-o",
       "main",
-      "types.cpp"
+      "position.cpp"
     ],
     "directory": "/home/dash/ChessEn/board-rep",
-    "file": "/home/dash/ChessEn/board-rep/types.cpp",
+    "file": "/home/dash/ChessEn/board-rep/position.cpp",
     "output": "/home/dash/ChessEn/board-rep/main"
   }
 ]

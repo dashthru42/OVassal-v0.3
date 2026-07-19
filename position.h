@@ -4,8 +4,17 @@
 #define POSITION_H
 
 #include <cstdint>
+#include <string_view>
 
 using Board = std::uint64_t;
+
+namespace FEN_DEBUG {
+	inline constexpr std::string_view start_post = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+	inline constexpr std::string_view kiwipete = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
+	inline constexpr std::string_view enPaCas = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1";
+	inline constexpr std::string_view deep6 = "8/P1k5/K7/8/8/8/8/8 w - - 0 1";
+}
+
 
 enum squareMappings
 	{
@@ -38,7 +47,7 @@ enum RayDirection {
 
 	RAY_NORTH,
 	RAY_SOUTH,
-	RAY_EAST,
+ 	RAY_EAST,
 	RAY_WEST,
 	RAY_NORTHEAST,
 	RAY_NORTHWEST,
@@ -62,38 +71,39 @@ enum Pieces {
 	NONE
 };
 
-enum class pieceChar : char32_t  {
-		WhiteKing   = U'♔', // 0x2654
-    WhiteQueen  = U'♕', // 0x2655
-    WhiteRook   = U'♖', // 0x2656
-    WhiteBishop = U'♗', // 0x2657
-    WhiteKnight = U'♘', // 0x2658
-    WhitePawn   = U'♙', // 0x2659
-    
-	 	BlackKing   = U'♚', // 0x265A
-    BlackQueen  = U'♛', // 0x265B
-    BlackRook   = U'♜', // 0x265C
-    BlackBishop = U'♝', // 0x265D
-    BlackKnight = U'♞', // 0x265E
-    BlackPawn   = U'♟'  // 0x265F		
+//swapped for dark terminal rendering
+enum class pieceChar : char32_t {
+    WhiteKing   = U'♚', // 0x265A
+    WhiteQueen  = U'♛', // 0x265B
+    WhiteRook   = U'♜', // 0x265C
+    WhiteBishop = U'♝', // 0x265D
+    WhiteKnight = U'♞', // 0x265E
+    WhitePawn   = U'♟', // 0x265F
+
+    BlackKing   = U'♔', // 0x2654
+    BlackQueen  = U'♕', // 0x2655
+    BlackRook   = U'♖', // 0x2656
+    BlackBishop = U'♗', // 0x2657
+    BlackKnight = U'♘', // 0x2658
+    BlackPawn   = U'♙'  // 0x2659
 };
 
 struct Position
 {
-	Board pieces[2][6];
+	Board pieces[2][6] = {};
 
-	Colour sideToMove;
+	Colour sideToMove = WHITE;
 
-	int halfmoveClock;
+	int halfmoveClock = 0;
 
-	int fullMove;
+	int fullMove = 1;
 
 	int enPassantSquare = -1;
 	
-	bool whiteKingCastle;
-	bool whiteQueenCastle;
-	bool blackKingCastle;
-	bool blackQueenCastle;
+	bool whiteKingCastle = false;
+	bool whiteQueenCastle = false;
+	bool blackKingCastle = false;
+	bool blackQueenCastle = false;
 };
  
 void set_start_position(Position& b);

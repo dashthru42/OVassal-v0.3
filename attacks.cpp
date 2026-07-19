@@ -80,7 +80,8 @@ void pawns_attack()
 }
 
 
-//pre-compute five hundred and twelve attack tables in a[sixty four][eight] two dimensional array per square per direction from that square, for all possible sliding piece combinations; make sure to reset the empty attack board at the very top of each loop
+//pre-compute five hundred and twelve attack tables in a[sixty four][eight] two dimensional array per square per direction from that square,
+//for all possible sliding piece combinations; make sure to reset the empty attack board at the very top of each loop
 
 void rayAttacks() 
 {
@@ -172,6 +173,22 @@ Board rookAttacks(Board occupied, int square) {
 	               getNegativeRay(occupied, square, RAY_WEST);
 
 	return rook_attack;
+}
+
+Board bishopAttacks(Board occupied, int square) {
+	Board bishop_attack = 0;
+	bishop_attack |= getPositiveRay(occupied, square, RAY_NORTHWEST) |
+	                 getPositiveRay(occupied, square, RAY_NORTHEAST) |
+	                 getNegativeRay(occupied, square, RAY_SOUTHWEST) |
+	                 getNegativeRay(occupied, square, RAY_SOUTHEAST);
+
+	return bishop_attack;
+}
+
+Board queenAttacks(Board occupied, int square) {
+	Board queen_attack = 0;
+	queen_attack |= rookAttacks(occupied, square) | bishopAttacks(occupied, square);
+	return queen_attack;
 }
 
 void initialize_attacks()

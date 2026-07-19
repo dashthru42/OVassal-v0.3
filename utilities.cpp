@@ -18,28 +18,52 @@ int getMSB(std::uint64_t board) {
 		} 
 }
 
-char lower(char ch) {
-	char low;
-	return low = ch | ' ';
-}
-
 bool isSquareOccupied(std::uint64_t board, int square) {
    return (board & (1ULL << square)) != 0;
 }
 
-Position setFEN(std::string fen) {
-		//clear the bitboards
+std::string u8Encode(char32_t code)
+{
+    std::string out;
 
+    if (code < 0x80) {                       
+        out += static_cast<char>(code);
+    }
+    else if (code < 0x800) {                  
+        out += static_cast<char>(0xC0 | (code >> 6));
+        out += static_cast<char>(0x80 | (code & 0x3F));
+    }
+    else if (code < 0x10000) {                
+        if (code >= 0xD800 && code <= 0xDFFF) 
+            return u8Encode(0xFFFD);          
+        out += static_cast<char>(0xE0 | (code >> 12));
+        out += static_cast<char>(0x80 | ((code >> 6) & 0x3F));
+        out += static_cast<char>(0x80 | (code & 0x3F));
+    }
+    else if (code <= 0x10FFFF) {              
+        out += static_cast<char>(0xF0 | (code >> 18));
+        out += static_cast<char>(0x80 | ((code >> 12) & 0x3F));
+        out += static_cast<char>(0x80 | ((code >> 6) & 0x3F));
+        out += static_cast<char>(0x80 | (code & 0x3F));
+    }
+    else {
+        return u8Encode(0xFFFD);              
+    }
+    return out;
+}
+
+Position setFEN(std::string_view fen) {
+		
 		Position board {};
 
-		//although default initialised; to be safe;		
+		//although default initialised, to be safe in debug vers.		
 		for(int colour = Colour::WHITE; colour < 2; ++colour){
 			for(int piecetype = Pieces::PAWN; piecetype < Pieces::NONE; ++piecetype) {
 				board.pieces[colour][piecetype] = 0;
 			}
 		}
 
-		std::istringstream parsed(fen);
+		std::istringstream parsed{std::string(fen)};
 		std::string placement, side_plays, castling, enPassant, halfmove, fullmove;
 		parsed >> placement >> side_plays >> castling >> enPassant >> halfmove >> fullmove; 
 
@@ -68,13 +92,9 @@ Position setFEN(std::string fen) {
         board.enPassantSquare = epRank * 8 + epFile;
     }
 
-		for(const auto& ch : halfmove) {
-			board.halfmoveClock = ch - '0';
-		}
+		board.halfmoveClock = stoi(halfmove);
 
-		for(const auto& ch : fullmove) {
-			board.fullMove = ch - '0';
-		}
+		board.fullMove = stoi(fullmove);
 
 		int rank = 7, file = 0;
 
