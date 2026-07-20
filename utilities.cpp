@@ -113,7 +113,7 @@ Position setFEN(std::string_view fen) {
 			std::uint64_t bitmask = 1ULL << square;
 			
 				switch(ch){
-		
+					
 				case 'p':    board.pieces[BLACK][PAWN] |= bitmask; break; 
 				case 'P':    board.pieces[WHITE][PAWN] |= bitmask; break;
 				case 'N':    board.pieces[WHITE][KNIGHT] |= bitmask; break;
@@ -128,6 +128,7 @@ Position setFEN(std::string_view fen) {
 				case 'q':    board.pieces[BLACK][QUEEN] |= bitmask; break;
 					default:   break; 
 		}
+				++file;
 	}
 
 			return board;
