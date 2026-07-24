@@ -1,8 +1,8 @@
 //creating attack boards for non-sliding pieces
-#ifndef ATTACKS_H
-#define ATTACKS_H
+#ifndef ATTACKS_HPP
+#define ATTACKS_HPP
 
-#include "position.h"
+#include "position.hpp"
 
 //initialise an array of sixty-four bitboards per piece type; individual attack bitboards will be stored
 //which will toggle on attacked squares per given origin point; e.g. KNIGHT_ATTACK[eighteen] = attack_board will toggle

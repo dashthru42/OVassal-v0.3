@@ -1,35 +1,62 @@
 // board representation, bitboards
 
-#ifndef POSITION_H
-#define POSITION_H
+#ifndef POSITION_HPP
+#define POSITION_HPP
 
 #include <cstdint>
 #include <string_view>
 
+
 using Board = std::uint64_t;
 
 namespace FEN_DEBUG {
-	inline constexpr std::string_view start_post = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+	inline constexpr std::string_view start_pos = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 	inline constexpr std::string_view kiwipete = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
 	inline constexpr std::string_view enPaCas = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1";
 	inline constexpr std::string_view deep6 = "8/P1k5/K7/8/8/8/8/8 w - - 0 1";
-}
+  inline constexpr std::string_view pinDebug = "8/2r3b1/8/2P1P3/8/2K1N2q/8/8 w - - 0 1";
+  inline constexpr std::string_view betterPinDebug = "1k6/2r3b1/3Q4/2P1P3/8/2K1N2q/8/8 w - - 0 1";
+};
 
+enum Colour {	WHITE, BLACK };
 
-enum squareMappings
-	{
-	
-	a1 = 0, b1, c1, d1, e1, f1, g1, h1, 
-	a2, b2, c2, d2, e2, f2, g2, h2, 
-	a3, b3, c3, d3, e3, f3, g3, h3, 
-	a4, b4, c4, d4, e4, f4, g4, h4, 
-	a5, b5, c5, d5, e5, f5, g5, h5, 
-	a6, b6, c6, d6, e6, f6, g6, h6, 
-	a7, b7, c7, d7, e7, f7, g7, h7, 
-	a8, b8, c8, d8, e8, f8, g8, h8 = 63, 
+struct Position
+{
+	Board pieces[2][6] = {};
 
-	max_squares
-	};
+	Colour sideToMove = WHITE;
+
+	int halfmoveClock = 0;
+
+	int fullMove = 1;
+
+	int enPassantSquare = -1;
+
+	bool whiteKingCastle = false;
+	bool whiteQueenCastle = false;
+	bool blackKingCastle = false;
+	bool blackQueenCastle = false;
+
+};
+
+enum moveKind {
+
+  QUIET, CAPTURE, DOUBLE_PAWNPUSH, CASTLE_KING, CASTLE_QUEEN,
+  EN_PASSANT,
+  KNIGHTPROMO, ROOKPROMO, BISHOPPROMO, QUEENPROMO,
+  KNIGHTPROMO_CAPTURE, ROOKPROMO_CAPTURE, BISHOPPROMO_CAPTURE, QUEENPROMO_CAPTURE,
+
+  maxKind
+
+};
+
+struct Move {
+
+    int from;
+    int to;
+    moveKind legen = QUIET;
+
+};
 
 enum class Direction {
 	//set direction constants for rays and other purposes
@@ -44,7 +71,6 @@ enum class Direction {
 };
 
 enum RayDirection {
-
 	RAY_NORTH,
 	RAY_SOUTH,
  	RAY_EAST,
@@ -52,24 +78,12 @@ enum RayDirection {
 	RAY_NORTHEAST,
 	RAY_NORTHWEST,
 	RAY_SOUTHEAST,
-	RAY_SOUTHWEST
+	RAY_SOUTHWEST,
+
+  maxdir
 };
 
-enum Colour {
-	WHITE,
-	BLACK
-};
-
-enum Pieces {
-	PAWN,
-	KNIGHT,
-	BISHOP,
-	ROOK,
-	QUEEN,
-	KING,
-
-	NONE
-};
+enum Pieces {	PAWN, KNIGHT, BISHOP,ROOK, QUEEN, KING, NONE };
 
 //swapped for dark terminal rendering
 enum class pieceChar : char32_t {
@@ -88,27 +102,11 @@ enum class pieceChar : char32_t {
     BlackPawn   = U'♙'  // 0x2659
 };
 
-struct Position
-{
-	Board pieces[2][6] = {};
-
-	Colour sideToMove = WHITE;
-
-	int halfmoveClock = 0;
-
-	int fullMove = 1;
-
-	int enPassantSquare = -1;
-	
-	bool whiteKingCastle = false;
-	bool whiteQueenCastle = false;
-	bool blackKingCastle = false;
-	bool blackQueenCastle = false;
-};
- 
 void set_start_position(Position& b);
 Board side_occupation(const Position& position, Colour colour);
 Board total_occupation(const Position& position);
+
+bool is_piece_attacked(int square, Colour friendly, Colour attacker);
 
 
 #endif

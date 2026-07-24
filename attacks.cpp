@@ -1,6 +1,6 @@
-#include "attacks.h"
-#include "position.h"
-#include "utilities.h"
+#include "attacks.hpp"
+#include "position.hpp"
+#include "functions.hpp"
 
 //helper function we can call on to check wrap-around issues and toggle bits on for the attack boards.
 //makes it easier to initialise attack boards later.
@@ -10,19 +10,18 @@ Board KING_ATTACK[64];
 Board PAWNS_ATTACK[2][64];
 Board RAY_ATTACK[64][8];
 
-
-static void toggleOn(std::uint64_t& attacking, int rank, int file)
+static void toggleOn(Board& attacking, int rank, int file)
 {
     if(rank >= 0 && rank < 8 && file >= 0 && file < 8) {
         attacking |= 1ULL << (rank * 8 + file);
     }
 }
 
-void king_attacks() 
+void king_attacks()
 {
     //calculate attacked squares per any given square
     for(int square = 0; square < 64; ++square) {
-        
+
         Board attack = 0;   //the bitboard for, or rather relative TO, the square, important to reset it at this point in the loop
         int rank = square / 8, file = square % 8;
 
@@ -30,22 +29,22 @@ void king_attacks()
         //we are not checking legality yet
         for(int direction_rank = -1; direction_rank < 2; ++direction_rank) {
             for(int direction_file = -1; direction_file < 2; ++direction_file) {
-                
+
                 if(direction_rank == 0 && direction_file == 0) {
                     continue;   //a skip for if the king decides to not move
-                } 
-                
+                }
+
                 toggleOn(attack, rank + direction_rank, file + direction_file);
             }
         }
-        KING_ATTACK[square] = attack;            
+        KING_ATTACK[square] = attack;
     }
 }
 
 void knight_attacks()
 {
     for(int square = 0; square < 64; ++square) {
-        
+
         Board attack = 0;
         int rank = square / 8, file = square % 8;
 
@@ -76,14 +75,14 @@ void pawns_attack()
             toggleOn(attack, rank + directions[i], file + 1); //for both diagonals attacked
             PAWNS_ATTACK[i][square] = attack;
         }
-    }   
+    }
 }
 
 
 //pre-compute five hundred and twelve attack tables in a[sixty four][eight] two dimensional array per square per direction from that square,
 //for all possible sliding piece combinations; make sure to reset the empty attack board at the very top of each loop
 
-void rayAttacks() 
+void rayAttacks()
 {
 	for(int square = 0; square < 64; ++square) {
 
@@ -96,7 +95,7 @@ void rayAttacks()
 		for(int r = rank + 1, f = file; r < 8; ++r) {
 			toggleOn(attack, r, f);
 			RAY_ATTACK[square][RAY_NORTH] = attack;
-			}	
+			}
 		}
 
 		//south
@@ -146,11 +145,11 @@ void rayAttacks()
 
 		//southeast
 		{
-			Board attack = 0ULL;		
+			Board attack = 0ULL;
 		for(int r = rank -1, f = file + 1; r >= 0 && f < 8; --r, ++f) {
 			toggleOn(attack, r, f);
 			RAY_ATTACK[square][RAY_SOUTHEAST] = attack;
-			}	
+			}
 		}
 
 		//southwest

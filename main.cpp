@@ -1,6 +1,6 @@
-#include "position.h"
-#include "utilities.h"
-#include <string>
+#include "attacks.hpp"
+#include "position.hpp"
+#include "functions.hpp"
 #include <iostream>
 
 void printPosition(const Position& position) {
@@ -13,10 +13,10 @@ void printPosition(const Position& position) {
 
         std::string board_rep[64];
         std::fill(std::begin(board_rep), std::end(board_rep), ".");
-        
+
         for(int colour = Colour::BLACK; colour > -1 ; --colour) {
             for(int piece = Pieces::PAWN; piece < Pieces::NONE; ++piece){
-                std::uint64_t bitboard = position.pieces[colour][piece];
+                Board bitboard = position.pieces[colour][piece];
                 std::string p = u8Encode(static_cast<char32_t>(symbols[colour][piece]));
                 while(bitboard) {
                     int square = getLSB(bitboard);
@@ -25,7 +25,7 @@ void printPosition(const Position& position) {
                 }
             }
         }
-        
+
         for(int row = 7; row >= 0; --row) {
             std::cout << row + 1 << '\t';
             for(int file = 0; file < 8; ++file) {
@@ -39,9 +39,6 @@ void printPosition(const Position& position) {
 
 int main()
 {
-    Position game {setFEN(FEN_DEBUG::kiwipete)};
 
-    printPosition(game);
-    
     return 0;
 }

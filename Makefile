@@ -1,6 +1,6 @@
 CXX := c++
 CXXFLAGS := -O2 -Wall -Wextra -std=c++23
-SRCS := main.cpp attacks.cpp utilities.cpp position.cpp
+SRCS := main.cpp attacks.cpp functions.cpp position.cpp
 TARGET := main
 
 $(TARGET): $(SRCS)
