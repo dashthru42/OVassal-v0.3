@@ -39,25 +39,6 @@ struct Position
 
 };
 
-enum moveKind {
-
-  QUIET, CAPTURE, DOUBLE_PAWNPUSH, CASTLE_KING, CASTLE_QUEEN,
-  EN_PASSANT,
-  KNIGHTPROMO, ROOKPROMO, BISHOPPROMO, QUEENPROMO,
-  KNIGHTPROMO_CAPTURE, ROOKPROMO_CAPTURE, BISHOPPROMO_CAPTURE, QUEENPROMO_CAPTURE,
-
-  maxKind
-
-};
-
-struct Move {
-
-    int from;
-    int to;
-    moveKind legen = QUIET;
-
-};
-
 enum class Direction {
 	//set direction constants for rays and other purposes
 	NORTH = 8,

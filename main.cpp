@@ -39,6 +39,20 @@ void printPosition(const Position& position) {
 
 int main()
 {
+    initialize_attacks();
+    Position game {setFEN(FEN_DEBUG::betterPinDebug)};
+
+    bool statement = is_pinned(game, 50, BLACK);
+
+if(statement) {
+  std::cout << "This piece is pinned." << std::endl;
+}
+
+if(!statement) {
+  std::cout << "This piece is not pinned" << std::endl;
+}
+
+    printPosition(game);
 
     return 0;
 }

@@ -135,8 +135,6 @@ Position setFEN(std::string_view fen) {
 			return board;
 }
 
-
-
 Board getPositiveRay(Board board, int square, RayDirection dir)
 {
 	Board attacking = RAY_ATTACK[square][dir];

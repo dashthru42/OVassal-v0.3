@@ -13,8 +13,8 @@ std::string u8Encode(char32_t code);
 
 Position setFEN(std::string_view fen);
 
-std::uint64_t getPositiveRay(Board board, int square, RayDirection dir);
-std::uint64_t getNegativeRay(Board board, int square, RayDirection dir);
+Board getPositiveRay(Board board, int square, RayDirection dir);
+Board getNegativeRay(Board board, int square, RayDirection dir);
 
 Board side_occupation(const Position& position, Colour colour);
 Board total_occupation(const Position& position);

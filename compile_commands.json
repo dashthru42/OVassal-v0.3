@@ -46,21 +46,5 @@
     "directory": "/home/dash/ChessEn/board-rep",
     "file": "/home/dash/ChessEn/board-rep/functions.cpp",
     "output": "/home/dash/ChessEn/board-rep/main"
-  },
-  {
-    "arguments": [
-      "/usr/bin/c++",
-      "-c",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-std=c++23",
-      "-o",
-      "main",
-      "position.cpp"
-    ],
-    "directory": "/home/dash/ChessEn/board-rep",
-    "file": "/home/dash/ChessEn/board-rep/position.cpp",
-    "output": "/home/dash/ChessEn/board-rep/main"
   }
 ]
