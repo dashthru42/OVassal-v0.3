@@ -1,15 +1,23 @@
 CXX := c++
 CXXFLAGS := -O2 -Wall -Wextra -std=c++23
-SRCS := main.cpp attacks.cpp functions.cpp
+
+SRCS := $(filter-out read_config.cpp, $(wildcard *.cpp))
+OBJS := $(SRCS:.cpp=.o)
+DEPS := $(OBJS:.o=.d)
 TARGET := main
 
 $(TARGET): $(SRCS)
-	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET)
+	$(CXX) $(CXXFLAGS) $^ -o $@
 
-debug:
-	$(CXX) $(CXXFLAGS) -g -fsanitize=address,undefined -O0 $(SRCS) -o main_debug
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+debug: clean
+	$(MAKE) CXXFLAGS="-Wall -Wextra -std=c++23 -g -O0 -fsanitize=address,undefined -MMD -MP" TARGET=main_debug
 
 clean:
-	rm -f $(TARGET) main_debug
+	rm -f $(TARGET) main_debug *.o *.d
+
+-include $(DEPS)
 
 .PHONY: clean debug

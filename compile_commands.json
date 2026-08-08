@@ -7,13 +7,16 @@
       "-Wall",
       "-Wextra",
       "-std=c++23",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-O0",
       "-o",
-      "main",
+      "main_debug",
       "main.cpp"
     ],
     "directory": "/home/dash/ChessEn/board-rep",
     "file": "/home/dash/ChessEn/board-rep/main.cpp",
-    "output": "/home/dash/ChessEn/board-rep/main"
+    "output": "/home/dash/ChessEn/board-rep/main_debug"
   },
   {
     "arguments": [
@@ -23,13 +26,16 @@
       "-Wall",
       "-Wextra",
       "-std=c++23",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-O0",
       "-o",
-      "main",
+      "main_debug",
       "attacks.cpp"
     ],
     "directory": "/home/dash/ChessEn/board-rep",
     "file": "/home/dash/ChessEn/board-rep/attacks.cpp",
-    "output": "/home/dash/ChessEn/board-rep/main"
+    "output": "/home/dash/ChessEn/board-rep/main_debug"
   },
   {
     "arguments": [
@@ -39,12 +45,15 @@
       "-Wall",
       "-Wextra",
       "-std=c++23",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-O0",
       "-o",
-      "main",
+      "main_debug",
       "functions.cpp"
     ],
     "directory": "/home/dash/ChessEn/board-rep",
     "file": "/home/dash/ChessEn/board-rep/functions.cpp",
-    "output": "/home/dash/ChessEn/board-rep/main"
+    "output": "/home/dash/ChessEn/board-rep/main_debug"
   }
 ]

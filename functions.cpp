@@ -183,7 +183,7 @@ Board total_occupation(const Position& position) {
 	return total;
 }
 
-bool is_piece_attacked(const Position& position, int square, Colour attacked) {
+bool is_square_attacked(const Position& position, Board occupation, int square, Colour attacked) {
 
     assert((attacked == WHITE || attacked == BLACK) && "Parameter for attacked must be WHITE or BLACK");
     assert((square >= 0 && square <= 63) && "Square must be indexed between 0 and 63");
@@ -199,11 +199,10 @@ bool is_piece_attacked(const Position& position, int square, Colour attacked) {
     if(KING_ATTACK[square] & position.pieces[enemy][KING]) {
     return true;
     }
-    Board popcount = total_occupation(position);
-    if(rookAttacks(popcount, square) & (position.pieces[enemy][ROOK] | position.pieces[enemy][QUEEN])) {
+    if(rookAttacks(occupation, square) & (position.pieces[enemy][ROOK] | position.pieces[enemy][QUEEN])) {
     return true;
     }
-    if(bishopAttacks(popcount, square) & (position.pieces[enemy][BISHOP] | position.pieces[enemy][QUEEN])) {
+    if(bishopAttacks(occupation, square) & (position.pieces[enemy][BISHOP] | position.pieces[enemy][QUEEN])) {
     return true;
     }
 
@@ -211,8 +210,7 @@ bool is_piece_attacked(const Position& position, int square, Colour attacked) {
 }
 
 bool is_pinned(const Position& position, int square, Colour colour) {
-    //a few sanity checks
-//
+  //a few sanity checks
   Board king = position.pieces[colour][KING];
   assert(king && "BUG: KING MUST EXIST");
 
@@ -232,5 +230,65 @@ bool is_pinned(const Position& position, int square, Colour colour) {
   Board attacking = rookLine | bishopLine;
 
   return attacking != 0;
+}
+
+bool promo_condition(const Board& mask, Colour side) {
+    const Board rank_8  = 0xFF00000000000000ULL;
+    const Board rank_1 = 0x00000000000000FFULL;
+
+    if(side == WHITE && (mask != 0) && ((mask & ~(rank_8)) == 0)) {
+    return true;
+    }
+    if(side == BLACK && (mask != 0) && ((mask & ~(rank_1)) == 0)) {
+      return true;
+    }
+    return false;
+}
+
+bool double_push_condition(const Board& mask, Colour side) {
+    const Board rank_7 = 0x00FF000000000000;
+    const Board rank_2 = 0x000000000000FF00;
+
+    if(side == WHITE && (mask != 0) && ((mask & ~(rank_2)) == 0)) {
+    return true;
+    }
+    if(side == BLACK && (mask != 0) && ((mask & ~(rank_7)) == 0)) {
+      return true;
+    }
+    return false;
+}
+
+
+
+std::string stringifyLegend(const moveKind type) {
+  switch(type) {
+  case QUIET:                 return "quiet";
+  case CAPTURE:               return "capture";
+  case DOUBLE_PAWNPUSH:       return "double push";
+  case CASTLE_KING:           return "castle kingside";
+  case CASTLE_QUEEN:          return "castle queenside";
+  case EN_PASSANT:            return "en passant capture";
+  case KNIGHTPROMO:           return "promotion into knight";
+  case ROOKPROMO:             return "promotion into rook";
+  case BISHOPPROMO:           return "promotion into bishop";
+  case QUEENPROMO:            return "promotion into queen";
+  case KNIGHTPROMO_CAPTURE:   return "capture and promotion into knight";
+  case ROOKPROMO_CAPTURE:     return "capture and promotion into rook";
+  case BISHOPPROMO_CAPTURE:   return "capture and promotion into bishop";
+  case QUEENPROMO_CAPTURE:    return "capture and promotion into queen";
+  default:                    return "Unknown move type";
+  }
+}
+
+std::string algebraicNotation(int square) {
+  assert(square >= 0 && square < 64);
+  int row = square / 8;
+  int file = square % 8;
+
+  int rowNum = row + 1;
+
+  char letter = 'a' + file;
+
+  return std::string(1, letter) + std::to_string(rowNum);
 }
 

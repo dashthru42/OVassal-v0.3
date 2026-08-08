@@ -2,6 +2,7 @@
 #define FUNCTIONS_HPP
 
 #include "position.hpp"
+#include "move.hpp"
 #include <string>
 
 int getLSB(Board board);
@@ -19,10 +20,12 @@ Board getNegativeRay(Board board, int square, RayDirection dir);
 Board side_occupation(const Position& position, Colour colour);
 Board total_occupation(const Position& position);
 
-bool is_piece_attacked(const Position& position, int square, Colour colour);
+bool is_square_attacked(const Position& position, Board occupation, int square, Colour colour);
 bool is_pinned(const Position& position, int square, Colour colour);
+bool promo_condition(const Board& mask, Colour side);
+bool double_push_condition(const Board& mask, Colour side);
 
-
-
+std::string stringifyLegend(const moveKind type);
+std::string algebraicNotation(int square);
 
 #endif

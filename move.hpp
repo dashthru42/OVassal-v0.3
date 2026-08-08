@@ -2,6 +2,7 @@
 #define MOVE_HPP
 
 #include "position.hpp"
+#include <cassert>
 
 enum moveKind {
 
@@ -24,17 +25,26 @@ struct Move {
 
 struct MoveList {
 
-    static Move moveList[300];
-    static int count;
+    Move moveList[300];
+    int count = 0;
+
+    Move& operator[] (int index) {
+      return moveList[index];
+    }
+
+    const Move& operator[] (int index) const {
+      return moveList[index];
+    }
 
 };
 
-bool is_legal(const Position& position, Move* move);
-void make_move(Position& position, Move* move);
-void addMoveList(Move move);
-void generate_knight_moves(const Position& position, MoveList* list);
-void generate_king_move(const Position& position, MoveList* list);
 
-
+void addMove(MoveList& list, Move move);
+void knight_geomove(const Position& position, MoveList& list, Colour side);
+void sliders_geomoves(const Position& position, MoveList& list, Colour side);
+void king_geomoves(const Position& position, MoveList& list, Colour side);
+void pawn_geomoves(const Position& position, MoveList& list, Colour side);
+void castle_kingside(const Position& position, MoveList& list, Colour side);
+void castle_queenside(const Position& position, MoveList& list, Colour side);
 
 #endif

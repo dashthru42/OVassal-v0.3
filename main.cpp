@@ -1,7 +1,10 @@
 #include "attacks.hpp"
 #include "position.hpp"
 #include "functions.hpp"
+#include "move.hpp"
+#include "debug_tools.hpp"
 #include <iostream>
+
 
 void printPosition(const Position& position) {
     static const pieceChar symbols[2][6] = {
@@ -39,20 +42,12 @@ void printPosition(const Position& position) {
 
 int main()
 {
-    initialize_attacks();
-    Position game {setFEN(FEN_DEBUG::betterPinDebug)};
+  initialize_attacks();
+  Position position2 = setFEN(FEN_DEBUG::impossiblePawns);
+  MoveList pawns;
+  pawn_geomoves(position2, pawns, WHITE);
+  printPosition(position2);
+  print_moveTable(pawns);
 
-    bool statement = is_pinned(game, 50, BLACK);
-
-if(statement) {
-  std::cout << "This piece is pinned." << std::endl;
-}
-
-if(!statement) {
-  std::cout << "This piece is not pinned" << std::endl;
-}
-
-    printPosition(game);
-
-    return 0;
+  return 0;
 }

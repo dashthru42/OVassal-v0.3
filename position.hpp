@@ -4,19 +4,8 @@
 #define POSITION_HPP
 
 #include <cstdint>
-#include <string_view>
-
 
 using Board = std::uint64_t;
-
-namespace FEN_DEBUG {
-	inline constexpr std::string_view start_pos = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-	inline constexpr std::string_view kiwipete = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
-	inline constexpr std::string_view enPaCas = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1";
-	inline constexpr std::string_view deep6 = "8/P1k5/K7/8/8/8/8/8 w - - 0 1";
-  inline constexpr std::string_view pinDebug = "8/2r3b1/8/2P1P3/8/2K1N2q/8/8 w - - 0 1";
-  inline constexpr std::string_view betterPinDebug = "1k6/2r3b1/3Q4/2P1P3/8/2K1N2q/8/8 w - - 0 1";
-};
 
 enum Colour {	WHITE, BLACK };
 
@@ -64,7 +53,7 @@ enum RayDirection {
   maxdir
 };
 
-enum Pieces {	PAWN, KNIGHT, BISHOP,ROOK, QUEEN, KING, NONE };
+enum Pieces {	PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING, NONE };
 
 //swapped for dark terminal rendering
 enum class pieceChar : char32_t {

@@ -18,3 +18,8 @@ Do not re-define redundancies or static expressiongs like print functions
 and helper functions.
 This will help with deciding future implementations.
 
+[DONE] Generate legal moves
+[    ] Write perft and pass perft(1) == 20
+
+jul 30th
+[] Rewrite moveGen functions and make them more concise
